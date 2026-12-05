@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es" data-type="place" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tattoo Reys: estudio de tatuajes en L'Hospitalet de Llobregat</title>
+<meta name="description" content="Gerardo Reyes tatúa y hace piercing en Carrer Iberia 8, Pubilla Cases, con 18 años de oficio. La cita se pide por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tattoo Reys: estudio de tatuajes en L'Hospitalet de Llobregat">
+<meta property="og:description" content="Tatuajes, piercing y láser en Pubilla Cases, de lunes a sábado.">
+<meta property="og:image" content="img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo/favicon.png" type="image/png">
+<meta name="theme-color" content="#0e0c0a">
+<!-- <link rel="canonical" href="https://[dominio del cliente]/"> : falta el dominio -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<!-- colores y letra de la marca -->
+<link rel="stylesheet" href="css/marca.css">
+<script src="js/inicio.js"></script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<!-- estilos propios de esta página (van después del kit) -->
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<!-- Web de Tattoo Reys. Secciones, de arriba abajo:
+       1. cabecera (logo, menú y botón de WhatsApp)
+       2. portada (#top): foto del leopardo, título y botón
+       3. visita y horario (#visit): dirección, teléfono, horario y fachada
+       4. tatuajes, piercing y láser (#tatuajes): servicios y dos fotos
+       5. trabajos (#trabajos): muro de 8 fotos que llevan a Instagram
+       6. cierre y pie (#contact): pide cita, foto de Gerardo y enlaces
+       7. barra de abajo en el móvil (botón de WhatsApp)
+     Diseño hecho con taste-skill (tipo "place"): colores del rótulo y del logo,
+     letra Rethink Sans, la foto de la fachada se revela como una foto de carrete. -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <a class="nav__logo" href="#top"><img src="img/logo/logo-96.png" alt="" width="40" height="40">Tattoo Reys</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#tatuajes">Tatuajes <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="#realismo">
+              <div class="panel"><img class="frame__img" src="img/tatuajes/rosas.webp" width="600" height="600" alt="Media manga de rosas en negro y gris" loading="lazy" data-source="client" data-subject="tatuaje de rosas"></div>
+              <span class="t-card">Realismo en negro y gris</span>
+              <span class="t-small muted">Retratos, animales y flores con sombra</span>
+            </a>
+            <a class="menu-card span-4" href="#oriental">
+              <div class="panel"><img class="frame__img" src="img/tatuajes/geisha.webp" width="470" height="470" alt="Geisha con máscara hannya en color" loading="lazy" data-source="client" data-subject="tatuaje oriental"></div>
+              <span class="t-card">Oriental</span>
+              <span class="t-small muted">Dragones, geishas y samuráis</span>
+            </a>
+            <a class="menu-card span-4" href="#color">
+              <div class="panel"><img class="frame__img" src="img/tatuajes/mujer.webp" width="440" height="440" alt="Mujer con capucha verde y calavera, a todo color" loading="lazy" data-source="client" data-subject="tatuaje a color"></div>
+              <span class="t-card">Color</span>
+              <span class="t-small muted">Piezas neotradicionales a todo color</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#piercing">Piercing</a></div>
+      <div class="nav__item"><a class="nav__link" href="#trabajos">Trabajos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">Visita</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://wa.me/34651169535?text=Hola%20Gerardo%2C%20quiero%20pedir%20cita%20para%20un%20tatuaje">Pide cita por WhatsApp</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
+    <picture class="hero__bg">
+      <source media="(max-width: 639px)" srcset="img/portada/hero-leopardo-movil.webp" width="780" height="975">
+      <img data-phone-fill src="img/portada/hero-leopardo.webp" alt="Leopardo en negro y gris con los ojos en ámbar, tatuado en un antebrazo" width="1080" height="540" style="--ly-pos: 50% 42%" fetchpriority="high" data-source="client" data-subject="tatuaje de leopardo">
+    </picture>
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Estudio de tatuajes en L'Hospitalet</h1>
+        <p class="hero__lead">Tatuajes, piercing y láser en Pubilla Cases. Lunes a sábado, de 9:00 a 22:00.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://wa.me/34651169535?text=Hola%20Gerardo%2C%20quiero%20pedir%20cita%20para%20un%20tatuaje">Pide cita por WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <h2 id="visit-h">Visita y horario</h2>
+      <p class="type-moment"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tattoo%20Reys%20Carrer%20Iberia%208%20L%27Hospitalet%20de%20Llobregat">Carrer Iberia 8,<br>Pubilla Cases</a></p>
+      <div class="grid grid--top">
+        <div class="visit visit--card span-6">
+          <div class="visit__cols">
+            <div class="visit__col stack-4">
+              <address class="visit__address">Carrer Iberia 8<br>Pubilla Cases, L'Hospitalet</address>
+              <a class="link" href="tel:+34651169535">651&nbsp;16&nbsp;95&nbsp;35</a>
+              <a class="btn btn--secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Tattoo%20Reys%2C%20Carrer%20Iberia%208%2C%20L%27Hospitalet%20de%20Llobregat">Cómo llegar</a>
+            </div>
+            <div class="visit__col">
+              <dl class="hours" data-tz="Europe/Madrid"><dt data-days="mon-sat">Lunes a sábado</dt><dd>9:00–22:00</dd><dt data-days="sun">Domingo</dt><dd>9:00–20:30</dd></dl>
+            </div>
+          </div>
+          <ul class="visit__rows">
+            <li><span>Google</span><span>4,6 de 5, con 37 reseñas</span></li>
+            <li><span>Oficio</span><span>18 años tatuando</span></li>
+          </ul>
+        </div>
+        <figure class="pl-photo pl-photo--end span-6 start-7" data-moment="picture-develops">
+          <img src="img/estudio/fachada.webp" srcset="img/estudio/fachada-720.webp 720w, img/estudio/fachada.webp 1125w" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) 75vw, 588px" alt="Fachada de Tattoo Reys con el rótulo negro y el letrero vertical de piercing" width="1125" height="844" loading="lazy" decoding="async" data-source="client" data-subject="fachada del estudio">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2m" id="tatuajes" aria-labelledby="tatuajes-h">
+    <div class="wrap grid offer">
+      <div class="offer__text">
+        <div class="section-head section-head--split">
+          <div><h2 id="tatuajes-h">Tatuajes, piercing y láser</h2></div>
+          <p>Cada pieza se dibuja para su zona del cuerpo. <a class="link" href="#trabajos">Ver trabajos</a></p>
+        </div>
+        <div class="offer__groups">
+          <div id="realismo">
+            <p class="t-label">Tatuajes</p>
+            <ul class="rows">
+              <li><span class="rows__name">Realismo en negro y gris</span><p class="muted">Retratos, animales y rosas.</p></li>
+              <li id="oriental"><span class="rows__name">Oriental</span><p class="muted">La especialidad de Gerardo.</p></li>
+              <li id="color"><span class="rows__name">Color</span><p class="muted">Neotradicional a todo color.</p></li>
+            </ul>
+          </div>
+          <div id="piercing">
+            <p class="t-label">Piercing y láser</p>
+            <ul class="rows">
+              <li><span class="rows__name">Piercing</span><p class="muted">Lo hace el propio Gerardo.</p></li>
+              <li><span class="rows__name">Eliminación con láser</span><p class="muted">Borra o aclara un tatuaje viejo.</p></li>
+              <li><span class="rows__name">Presupuesto</span><p class="muted">Con una foto de la zona.</p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="offer__pics">
+        <figure class="pl-photo offer__tall" style="--pl-r: .8"><img src="img/tatuajes/dragon.webp" srcset="img/tatuajes/dragon-720.webp 720w, img/tatuajes/dragon.webp 1080w" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) 45vw, 384px" alt="Dragón entre nubes en negro y gris sobre el hombro" width="1080" height="1350" loading="lazy" decoding="async" data-source="client" data-subject="tatuaje de dragón"></figure>
+        <figure class="pl-photo offer__small" style="--pl-r: 1"><img src="img/tatuajes/rosas.webp" srcset="img/tatuajes/rosas-340.webp 340w, img/tatuajes/rosas.webp 600w" sizes="(max-width: 639px) 165px, 180px" alt="Rosas en negro y gris en la parte alta del brazo" width="600" height="600" loading="lazy" decoding="async" data-source="client" data-subject="tatuaje de rosas"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="trabajos" aria-labelledby="trabajos-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div><h2 id="trabajos-h">Trabajos de Gerardo Reyes</h2></div>
+        <p>Casi 700 publicaciones en su Instagram. <a class="link" href="https://www.instagram.com/tattoo_reys/">Ver @tattoo_reys</a></p>
+      </div>
+      <ul class="wall">
+        <li><a class="m-zoom" href="https://www.instagram.com/tattoo_reys/" aria-label="Geisha con máscara hannya, en Instagram"><img src="img/tatuajes/geisha.webp" srcset="img/tatuajes/geisha-340.webp 340w, img/tatuajes/geisha.webp 470w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw" alt="Geisha con máscara hannya y flores de cerezo" width="470" height="470" loading="lazy" decoding="async" data-source="client" data-subject="tatuaje oriental"></a></li>
+        <li><a class="m-zoom" href="https://www.instagram.com/tattoo_reys/" aria-label="Rostro y calavera en negro y gris, en Instagram"><img src="img/tatuajes/cara.webp" srcset="img/tatuajes/cara-340.webp 340w, img/tatuajes/cara.webp 426w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw" alt="Rostro de mujer bajo una calavera, en negro y gris" width="426" height="426" loading="lazy" decoding="async" data-source="client" data-subject="tatuaje realista"></a></li>
+        <li><a class="m-zoom" href="https://www.instagram.com/tattoo_reys/" aria-label="Samurái con flor de loto, en Instagram"><img src="img/tatuajes/samurai.webp" alt="Calavera de samurái con casco y flor de loto en color" width="345" height="345" loading="lazy" decoding="async" data-source="client" data-subject="tatuaje oriental"></a></li>
+        <li><a class="m-zoom" href="https://www.instagram.com/tattoo_reys/" aria-label="Ojo y reloj en el antebrazo, en Instagram"><img src="img/tatuajes/brazo.webp" srcset="img/tatuajes/brazo-340.webp 340w, img/tatuajes/brazo.webp 600w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw" alt="Ojo con números romanos de reloj en el antebrazo" width="600" height="600" loading="lazy" decoding="async" data-source="client" data-subject="tatuaje realista"></a></li>
+        <li><a class="m-zoom" href="https://www.instagram.com/tattoo_reys/" aria-label="Guerrero en negro y gris, en Instagram"><img src="img/tatuajes/guerrero.webp" srcset="img/tatuajes/guerrero-340.webp 340w, img/tatuajes/guerrero.webp 390w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw" alt="Rostro de un guerrero anciano en negro y gris" width="390" height="390" loading="lazy" decoding="async" data-source="client" data-subject="tatuaje realista"></a></li>
+        <li><a class="m-zoom" href="https://www.instagram.com/tattoo_reys/" aria-label="Mujer con capucha verde, en Instagram"><img src="img/tatuajes/mujer.webp" srcset="img/tatuajes/mujer-340.webp 340w, img/tatuajes/mujer.webp 440w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw" alt="Mujer con capucha verde y flores naranjas en color" width="440" height="440" loading="lazy" decoding="async" data-source="client" data-subject="tatuaje a color"></a></li>
+        <li><a class="m-zoom" href="https://www.instagram.com/tattoo_reys/" aria-label="Virgen con lirios, en Instagram"><img src="img/tatuajes/virgen.webp" srcset="img/tatuajes/virgen-340.webp 340w, img/tatuajes/virgen.webp 480w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw" alt="Virgen rezando con lirios sobre el hombro" width="480" height="480" loading="lazy" decoding="async" data-source="client" data-subject="tatuaje religioso"></a></li>
+        <li><a class="m-zoom" href="https://www.instagram.com/tattoo_reys/" aria-label="Mariposa en el antebrazo, en Instagram"><img src="img/tatuajes/mariposa.webp" srcset="img/tatuajes/mariposa-340.webp 340w, img/tatuajes/mariposa.webp 600w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw" alt="Mariposa recién tatuada en el antebrazo" width="600" height="600" loading="lazy" decoding="async" data-source="client" data-subject="tatuaje fine line"></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing ground-brand g2m" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="grid grid--top">
+        <div class="span-6 stack-5">
+          <h2 id="close-h">Pide cita para tu tatuaje</h2>
+          <p class="t-lead">Escribe con la idea, el tamaño y la zona del cuerpo. Lunes a sábado, de 9:00 a 22:00.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="https://wa.me/34651169535?text=Hola%20Gerardo%2C%20quiero%20pedir%20cita%20para%20un%20tatuaje">Pide cita por WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+        </div>
+        <figure class="pl-photo pl-photo--end close__pic span-6 start-7" style="--pl-r: 1">
+          <img src="img/estudio/gerardo-tatuando.webp" alt="Gerardo Reyes tatuando un reloj en una pierna" width="537" height="537" loading="lazy" decoding="async" data-source="client" data-subject="Gerardo Reyes trabajando">
+        </figure>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img src="img/logo/logo-96.png" alt="" width="40" height="40" loading="lazy">Tattoo Reys</a>
+          <p class="footer__lede">Tatuajes y piercing en Pubilla Cases.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Tatuajes</h3><ul><li><a href="#realismo">Realismo</a></li><li><a href="#oriental">Oriental</a></li><li><a href="#color">Color</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Piercing</h3><ul><li><a href="#piercing">Piercing y láser</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Trabajos</h3><ul><li><a href="#trabajos">Galería</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Visita</h3><ul><li><a href="#visit">Horario</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Tattoo Reys &nbsp; <a href="https://www.instagram.com/tattoo_reys/">Instagram</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Acciones rápidas">
+  <a class="btn btn--primary" href="https://wa.me/34651169535?text=Hola%20Gerardo%2C%20quiero%20pedir%20cita%20para%20un%20tatuaje">Pide cita por WhatsApp</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>

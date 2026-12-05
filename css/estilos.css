@@ -1,0 +1,100 @@
+/* =====================================================================
+   ESTILOS PROPIOS DE LA WEB DE TATTOO REYS
+   La base (rejilla, botones, menú, tipos de letra, animaciones) viene del
+   kit en assets/ y no se toca. Aquí solo está lo que es de esta página.
+   Orden: general > visita > tatuajes > trabajos > cierre > tablet > móvil
+   ===================================================================== */
+
+/* ---------- General ---------- */
+
+/* las partes del navegador en los colores de la marca: barra de scroll oscura */
+html { color-scheme: dark; scrollbar-color: color-mix(in oklab, var(--p-ink) 28%, var(--p-bg)) var(--p-bg); }
+
+/* el logo redondo junto al nombre, arriba a la izquierda */
+.nav__logo { display: inline-flex; align-items: center; gap: var(--s-3); }
+.nav__logo img { width: 40px; height: 40px; display: block; }
+
+/* altura de las fotos del menú desplegable "Tatuajes" */
+.menu-card .panel { --p-h: 200px; }
+
+/* la línea de texto junto a los títulos (p. ej. "Ver trabajos") empieza en la mitad de la página */
+@media (min-width: 1024px) { .section-head--split > p { width: calc((100% - var(--gutter)) / 2); } }
+
+
+/* ---------- Visita y horario (#visit) ---------- */
+
+/* la dirección en grande ("Carrer Iberia 8, Pubilla Cases") */
+.type-moment { font: var(--display-weight) clamp(32px, 5.6vw, 80px)/1.02 var(--font-display); letter-spacing: -0.03em; margin: var(--s-4) 0 var(--s-7); }
+.type-moment a { color: inherit; }
+/* las horas nunca se parten en dos líneas */
+.hours dd { white-space: nowrap; }
+/* la foto de la fachada en formato 4:3 */
+#visit .pl-photo { --pl-r: 1.3333; }
+
+
+/* ---------- Tatuajes, piercing y láser (#tatuajes) ----------
+   Arriba el título a lo ancho; debajo, a la izquierda los dos grupos de
+   servicios y a la derecha la foto alta (dragón) y la pequeña (rosas). */
+#tatuajes > .wrap.offer { row-gap: 0; }
+.offer__text { display: contents; }
+#tatuajes .offer .section-head { grid-column: 1 / -1; grid-row: 1; }
+#tatuajes .offer__groups { grid-column: 1 / span 6; grid-row: 2; align-self: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+.offer__groups .t-label { margin: 0 0 var(--s-3); }
+#tatuajes .offer__pics { grid-column: 7 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+.offer__tall { grid-column: 1 / span 4; }
+.offer__small { grid-column: 5 / span 2; }
+
+
+/* ---------- Trabajos (#trabajos): el muro de fotos ---------- */
+.wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; margin: 0; padding: 0; list-style: none; }
+.wall a { display: block; }
+.wall img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+
+
+/* ---------- Cierre y pie (#contact) ---------- */
+/* la foto de Gerardo tatuando deja sitio a los enlaces del pie */
+.close__pic { --pl-cap: calc(var(--pl-room) - 300px); }
+.footer__legal a { color: inherit; }
+
+
+/* ---------- Tablet en vertical (de 640 a 1023 px) ----------
+   Visita y cierre: texto a la izquierda, foto a la derecha.
+   Tatuajes: los grupos uno encima del otro, el dragón al lado; sin la foto pequeña.
+   Trabajos: seis fotos en tres columnas. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #visit .grid > .visit { grid-column: 1 / span 6; }
+  #visit .grid > .pl-photo { grid-column: 7 / -1; }
+  #visit .visit__cols { grid-template-columns: minmax(0, 1fr); }
+  #visit .pl-photo { --pl-r: .8; }
+  #tatuajes .offer__groups { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); }
+  #tatuajes .offer__pics { grid-template-columns: minmax(0, 1fr); }
+  #tatuajes .offer__tall { grid-column: 1 / -1; }
+  #tatuajes .offer__small { display: none; }
+  .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wall img { aspect-ratio: 4 / 5; }
+  .wall li:nth-child(n+7) { display: none; }
+  #contact .closing__cta .grid > .span-6 { grid-column: 1 / span 6; }
+  #contact .closing__cta .grid > .pl-photo { grid-column: 7 / -1; }
+}
+
+
+/* ---------- Móvil (hasta 639 px) ----------
+   Visita: sin el botón "Cómo llegar" (la dirección grande ya lleva al mapa).
+   Tatuajes: en la primera pantalla los servicios sin descripción, en la segunda las fotos.
+   Trabajos: seis fotos de dos en dos. */
+@media (max-width: 639px) {
+  .nav__logo img { width: 32px; height: 32px; }
+  #visit .btn--secondary, #visit .visit__rows { display: none; }
+  .type-moment { margin: var(--s-3) 0 var(--s-5); }
+  .type-moment a { display: block; }
+  #tatuajes > .wrap.offer { grid-template-columns: minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+  .offer__text { display: block; }
+  #tatuajes .offer__groups { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-5); }
+  #tatuajes .offer__pics { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); align-content: start; align-items: start; }
+  #tatuajes .offer__tall { grid-column: 1 / -1; }
+  #tatuajes .offer__small { grid-column: 1 / span 1; --pl-cap: none; }
+  .offer__groups .rows p { display: none; }
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wall li:nth-child(n+7) { display: none; }
+  .close__pic { --pl-cap: 300px; }
+}
