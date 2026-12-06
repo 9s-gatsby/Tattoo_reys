@@ -54,6 +54,7 @@
   // deslizar con el dedo: a los lados cambia de foto, hacia abajo cierra
   let x0 = null, y0 = null;
   foto.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; });
+  foto.addEventListener('pointercancel', function () { x0 = y0 = null; });
   foto.addEventListener('pointerup', function (e) {
     if (x0 === null) return;
     const dx = e.clientX - x0, dy = e.clientY - y0;

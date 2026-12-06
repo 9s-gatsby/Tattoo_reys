@@ -168,11 +168,18 @@ body::after { display: none; }
   .menu-abierto .menu-boton__rayas::after { transform: translateY(-5px) rotate(-45deg); }
 
   .menu { display: none; position: absolute; right: 0; top: calc(100% + 6px); flex-direction: column; gap: 2px;
-    min-width: 220px; padding: 8px; border-radius: var(--radius-card); background: rgba(14, 11, 8, .94); box-shadow: var(--sombra); }
+    width: min(280px, 100%); max-height: calc(100vh - var(--cabecera) - 12px); max-height: calc(100dvh - var(--cabecera) - 12px); overflow-y: auto; padding: 8px; border-radius: var(--radius-card); background: rgba(14, 11, 8, .94); box-shadow: var(--sombra); }
   .menu-abierto .menu { display: flex; }
   .menu a { font-size: 17px; padding: 14px 16px; border-radius: var(--radius-sm); }
   .marca__nombre { font-size: 23px; }
+  .cabecera .contenedor { gap: 8px; }
+  .menu-boton { flex: none; }
   .marca__logo { width: 40px; height: 40px; }
+}
+@media (max-width: 360px) {
+  .cabecera .marca { gap: 8px; }
+  .cabecera .marca__nombre { font-size: 20px; }
+  .menu-boton { padding-inline: 12px; }
 }
 /* sin JavaScript el botón no haría nada: se enseña el menú normal */
 html:not(.js) .menu-boton { display: none; }
@@ -424,7 +431,7 @@ html:not(.js) .menu-boton { display: none; }
   background: url("../img/fondo/estudio-fondo.webp") 60% 40% / cover no-repeat;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%, #000 80%, transparent 100%);
           mask-image: linear-gradient(90deg, transparent 0%, #000 45%, #000 80%, transparent 100%); }
-.estudio__rejilla { display: grid; gap: clamp(18px, 2.4vw, 34px); position: relative; z-index: 1; }
+.estudio__rejilla { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(18px, 2.4vw, 34px); position: relative; z-index: 1; }
 .estudio__titulo { display: grid; gap: 26px; justify-items: start; align-content: center; }
 .estudio__bio { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.6; color: #e9e1cf; max-width: 44ch; }
 .estudio__redes { display: flex; flex-wrap: wrap; column-gap: 18px; row-gap: 12px; }
@@ -432,7 +439,14 @@ html:not(.js) .menu-boton { display: none; }
 .estudio__retratos .foto { --proporcion: 3 / 4; }
 .estudio__retratos img { object-position: center 25%; }
 @media (max-width: 599px) {
-  .estudio__retratos { grid-template-columns: 1fr; }
+  .estudio__retratos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .estudio__retratos .foto { margin: 0; }
+  .estudio__redes a { min-height: 44px; }
+  .visor { height: 100dvh; }
+  .visor__barra { padding-top: max(8px, env(safe-area-inset-top)); }
+  .visor__pie { padding-bottom: max(8px, env(safe-area-inset-bottom)); gap: 8px; }
+  .visor__boton { width: 44px; height: 44px; }
+  .visor__texto { font-size: 13px; line-height: 1.35; }
 }
 .foto--retrato { --proporcion: 4 / 5; }
 .foto--sala { --proporcion: 4 / 5; }
@@ -487,7 +501,7 @@ html:not(.js) .menu-boton { display: none; }
 
 
 /* ---------- Contacto y presupuesto ---------- */
-.contacto__rejilla { display: grid; gap: clamp(36px, 5vw, 64px); align-items: start; }
+.contacto__rejilla { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(36px, 5vw, 64px); align-items: start; }
 .contacto .botones { margin-top: 30px; }
 .datos { list-style: none; padding: 0; margin: 40px 0 0; display: grid; border-top: 1px solid var(--line); }
 .datos li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px;
@@ -518,7 +532,7 @@ html:not(.js) .menu-boton { display: none; }
 
 /* ---------- Pie: logo, menú, redes y dirección ---------- */
 .pie { padding: clamp(40px, 5vw, 56px) 0 clamp(36px, 4vw, 48px); border-top: 1px solid var(--line); background: rgba(11, 9, 7, .72); }
-.pie__rejilla { display: grid; gap: 26px; justify-items: center; text-align: center; }
+.pie__rejilla { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; justify-items: center; text-align: center; }
 .pie__menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; }
 .pie__menu a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; }
 .pie__menu a:hover { color: var(--oro-claro); }
@@ -548,9 +562,9 @@ html:not(.js) .menu-boton { display: none; }
 .visor::backdrop { background: rgba(8, 6, 4, .6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .visor__barra, .visor__pie { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 16px; }
 .visor__contador { font: 700 14px/1 var(--letra-etiquetas); letter-spacing: .15em; color: var(--oro-claro); padding-left: 6px; }
-.visor__foto { flex: 1; min-height: 0; margin: 0; display: grid; place-items: center; padding: 0 12px; }
+.visor__foto { flex: 1 1 0; min-height: 0; margin: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 0 12px; }
 .visor__foto img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain;
-  border-radius: var(--radius-sm); box-shadow: 0 30px 90px -20px rgba(0, 0, 0, .95); touch-action: pan-y; }
+  border-radius: var(--radius-sm); box-shadow: 0 30px 90px -20px rgba(0, 0, 0, .95); touch-action: pinch-zoom; }
 .visor__texto { flex: 1; text-align: center; font-size: 15px; color: #e2d9c6; max-width: 60ch; margin-inline: auto; }
 .visor__boton { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 50%; cursor: pointer;
   color: var(--oro-claro); background: rgba(201, 161, 78, .1); border: 1px solid var(--line-2);
@@ -565,6 +579,9 @@ html:not(.js) .menu-boton { display: none; }
    Sin JavaScript todo se ve normal. */
 .js [data-aparece] { opacity: 0; transform: translateY(24px); transition: opacity .55s ease, transform .65s cubic-bezier(.2, .7, .2, 1); }
 .js [data-aparece].visible { opacity: 1; transform: none; }
+@media (pointer: coarse), (max-width: 599px) {
+  .js [data-aparece] { opacity: 1; transform: none; transition: none; }
+}
 
 
 /* ---------- Sin movimiento: si la persona lo pide en su sistema ---------- */

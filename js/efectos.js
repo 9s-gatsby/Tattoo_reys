@@ -2,19 +2,16 @@
    1. La cabecera se vuelve oscura al bajar.
    2. En el móvil, el botón «Menú» abre y cierra el menú.
    3. Las secciones de más abajo aparecen suavemente al llegar a ellas.
-   4. Polvo dorado en la portada (pocas partículas, y menos en móvil).
+   4. Polvo dorado en la portada (pocas partículas, solo en ordenador).
    5. Los adornos de la portada se mueven un poco al bajar (atributo data-desplaza).
    Si la persona tiene activado «reducir movimiento» en su sistema, no se hace el polvo dorado
    y las secciones aparecen sin animación. Nada de esto retrasa la entrada: la portada se ve al instante. */
 (function () {
   const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* aparatos con pocos recursos (en el móvil, con poca memoria o pocos núcleos): se marca «ahorro»
-     y el CSS quita solo las animaciones más pesadas. Los navegadores que no informan esto suponen un equipo normal. */
-  const tactil = window.matchMedia('(pointer: coarse)').matches;
-  const memoria = navigator.deviceMemory || 8;           // en GB (Chrome y Edge lo dicen; Safari no)
-  const nucleos = navigator.hardwareConcurrency || 8;
-  const ahorro = memoria <= 2 || (tactil && (memoria <= 4 || nucleos <= 4));
+  /* Limita los efectos continuos en móviles y equipos con poca memoria. */
+  const movil = window.matchMedia('(pointer: coarse), (max-width: 599px)').matches;
+  const ahorro = movil || (navigator.deviceMemory || 8) <= 2;
   if (ahorro) document.documentElement.classList.add('ahorro');
 
   /* 1. cabecera */
@@ -43,7 +40,7 @@
 
   /* 3. apariciones */
   const aparecen = document.querySelectorAll('[data-aparece]');
-  if (!('IntersectionObserver' in window) || sinMovimiento) {
+  if (!('IntersectionObserver' in window) || sinMovimiento || movil) {
     aparecen.forEach(function (el) { el.classList.add('visible'); });
   } else {
     const observador = new IntersectionObserver(function (entradas) {
@@ -70,12 +67,12 @@
     seccionesMenu.forEach(function (s) { vigilante.observe(s); });
   }
 
-  if (sinMovimiento) return;
+  if (sinMovimiento || ahorro) return;
 
   /* 4. polvo dorado */
   const portada = document.querySelector('.portada');
   const lienzo = document.querySelector('.particulas');
-  if (portada && lienzo && lienzo.getContext && !ahorro) {
+  if (portada && lienzo && lienzo.getContext) {
     const ctx = lienzo.getContext('2d');
     const colores = ['233, 205, 133', '201, 161, 78', '241, 220, 160'];
     let puntos = [], ancho = 0, alto = 0, activo = true, idAnim = 0;
