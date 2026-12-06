@@ -362,6 +362,47 @@ html:not(.js) .menu-boton { display: none; }
   .pieza--leopardo { grid-column: 9 / span 4; grid-row: 5 / span 3; }
 }
 
+/* ---------- Destacados nuevos (piercings y láser), detrás de los 6 tatuajes de siempre ----------
+   Móvil: oreja y láser lado a lado y la ceja a todo el ancho, como el dragón y el leopardo.
+   Tablet: lo mismo en 6 columnas. Ordenador: una tercera franja (filas 8 a 10) con las mismas columnas 5 / 3 / 4. */
+.pieza--ceja { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+@media (min-width: 700px) and (max-width: 1039px) {
+  .pieza--ceja { grid-row: span 2; aspect-ratio: auto; }
+  .pieza--oreja, .pieza--laser { grid-column: span 3; grid-row: span 2; }
+}
+@media (min-width: 1040px) {
+  .pieza--ceja { grid-column: 1 / span 5; grid-row: 8 / span 3; aspect-ratio: auto; }
+  .pieza--oreja { grid-column: 6 / span 3; grid-row: 8 / span 3; }
+  .pieza--laser { grid-column: 9 / span 4; grid-row: 8 / span 3; }
+}
+
+/* ---------- Trabajos por categorías (Tatuajes, Piercings, Láser) ----------
+   Las fotos nuevas usan las mismas fichas que la galería (.pieza): mismo marco, anillos, inclinación y aparición. */
+.categorias { display: grid; gap: clamp(56px, 7vw, 104px); }
+.editorial ~ .categorias:has(.categoria__rejilla > li) { margin-top: clamp(56px, 7vw, 104px); }
+/* «Ver más trabajos»: las fotos se abren pegadas a las destacadas, con el mismo hueco que hay entre ellas;
+   al plegar, la página vuelve dejando el botón a media pantalla */
+.trabajos__mas { scroll-margin-top: 45vh; }
+.trabajos__mas > .categoria__rejilla { margin-top: clamp(10px, 1.1vw, 16px); }
+.categoria { scroll-margin-top: 110px; }
+.categoria:not(:has(.categoria__rejilla > li)) { display: none; }
+.categoria__cabeza { display: flex; align-items: baseline; justify-content: space-between; gap: 18px;
+  padding-bottom: 14px; margin-bottom: clamp(18px, 2.4vw, 28px); border-bottom: 1px solid var(--line); }
+.categoria__titulo { font-size: clamp(30px, 3.6vw, 50px); color: var(--oro-claro); }
+.categoria__cuenta { font: 700 12px/1 var(--letra-etiquetas); letter-spacing: .2em; text-transform: uppercase;
+  color: var(--muted); white-space: nowrap; }
+.categoria__rejilla { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(10px, 1.1vw, 16px);
+  grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.categoria__rejilla[hidden], .categoria__rejilla > li[hidden] { display: none; }
+.categoria__rejilla .pieza { aspect-ratio: 3 / 4; }
+@media (min-width: 700px) { .categoria__rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.categoria__pie { display: flex; justify-content: center; margin-top: clamp(34px, 4vw, 56px); }
+.categoria__pie:not(:has(.categoria__boton:not([hidden]))) { display: none; }
+.categoria__boton[hidden] { display: none; }
+.categoria__boton svg { transition: transform .35s; }
+.categoria__boton[aria-expanded="true"] svg { transform: rotate(45deg); }
+@media (max-width: 560px) { .categoria__cabeza { flex-wrap: wrap; } }
+
 
 /* ---------- Fotos (El estudio y Dónde estamos) ---------- */
 .foto { position: relative; margin: 0; }
@@ -404,7 +445,13 @@ html:not(.js) .menu-boton { display: none; }
 .servicio svg { width: 44px; height: 44px; color: var(--oro-claro); margin-bottom: 6px; }
 .servicio h3 { font: 700 clamp(19px, 1.7vw, 22px)/1.25 var(--letra-texto); color: var(--text); }
 .servicio p { color: var(--muted); font-size: 16px; line-height: 1.55; }
-@media (min-width: 760px) { .servicios__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Cinco tarjetas: 3 arriba y 2 centradas abajo (rejilla de 6 columnas). */
+@media (min-width: 760px) {
+  .servicios__lista { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .servicio { grid-column: span 2; }
+  .servicio:nth-child(4) { grid-column: 2 / span 2; }
+  .servicio:nth-child(5) { grid-column: 4 / span 2; }
+}
 
 
 /* ---------- Dónde estamos: mapa grande, tarjeta sobre el mapa y fachada ---------- */
