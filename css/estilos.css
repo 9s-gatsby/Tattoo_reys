@@ -434,15 +434,12 @@ html:not(.js) .menu-boton { display: none; }
 .estudio__rejilla { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(18px, 2.4vw, 34px); position: relative; z-index: 1; }
 .estudio__titulo { display: grid; gap: 26px; justify-items: start; align-content: center; }
 .estudio__bio { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.6; color: #e9e1cf; max-width: 44ch; }
-/* redes: solo iconos; los dos perfiles repetidos llevan una marca pequeña (aro = piercing, 2 = segundo perfil) */
+/* redes de Gerardo: solo iconos */
 .estudio__redes { display: flex; flex-wrap: wrap; gap: 12px; }
 .estudio__redes a { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--oro-claro);
   border: 1px solid var(--line-2); transition: background-color .2s, color .2s; }
 .estudio__redes a:hover { background: rgba(201, 161, 78, .16); color: #fff; }
 .estudio__redes a > svg { width: 23px; height: 23px; }
-.red__marca { position: absolute; right: -3px; bottom: -3px; display: grid; place-items: center; width: 19px; height: 19px;
-  border-radius: 50%; background: var(--oro-claro); color: var(--bg); font: 700 11px/1 var(--letra-texto); }
-.red__marca svg { width: 12px; height: 12px; }
 .estudio__retratos { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: inherit; }
 .estudio__retratos .foto { --proporcion: 3 / 4; }
 .estudio__retratos img { object-position: center 25%; }
